@@ -1,5 +1,5 @@
 const jwt = require("jsonwebtoken");
-const JobUser = require("../model/JobUserModel");
+const JobUser = require("../model/jobUserModel");
 
 const jobProtect = async (req, res, next) => {
   const header = req.headers.authorization;

@@ -2,8 +2,8 @@ const express = require("express");
 const router = express.Router();
 const authController = require("../../controller/authcontroller");
 const { protect } = require("../../middleware/authMiddleware");
-const upload = require("../../middleware/fileUpload");
-const rateLimiter = require('../../middleware/rateLimiter')
+const upload = require("../../middleware/fileupload");
+const rateLimiter = require('../../middleware/ratelimiter')
 
 
 
