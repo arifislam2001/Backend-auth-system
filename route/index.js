@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+
 const apiRouter = require("./api/index");
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('../swagger-output.json');

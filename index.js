@@ -4,6 +4,7 @@ const dns = require("node:dns").setServers(["8.8.8.8", "1.1.1.1"]);
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+
 const cookieParser = require("cookie-parser");
 const bcrypt = require("bcrypt")
 const router = require("./route/index.js");
@@ -11,13 +12,16 @@ const dbconfig = require("./config/dbconfig");
 
 
 const app = express();
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:3000").split(",");
 
 app.use(cors({
-  origin : ["http://localhost:5173" , "http://localhost:5174" ],
-  credentials: true
+  origin: allowedOrigins,
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
 }));
-
 app.use(express.json());
+
 app.use(cookieParser());
 app.use(router);
 app.use('/uploads', express.static('uploads'));

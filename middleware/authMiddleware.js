@@ -44,6 +44,7 @@ const requiedAdmin = (req, res, next) => {
   }
   next()
 }
+
 const requiedEmployee = (req, res, next) => {
   if(req.user.role !== "employee"){
     return res.status(403).json({
@@ -74,4 +75,14 @@ const isEmailVerified = (req, res, next) => {
   next()
 }
 
-module.exports = { protect, requiedAdmin, requiedEmployee, requiedUser, isEmailVerified };
+const jobRole = (...roles) => (req, res, next) => {
+  if (!req.user || !roles.includes(req.user.role)) {
+    return res.status(403).json({
+      success: false,
+      message: `Access denied. Allowed roles: ${roles.join(", ")}`,
+    });
+  }
+  next();
+};
+
+module.exports = { protect, requiedAdmin, requiedEmployee, requiedUser, isEmailVerified, jobRole };
