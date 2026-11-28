@@ -33,7 +33,7 @@ app.use(cookieParser());
 app.use(router);
 app.use('/uploads', express.static('uploads'));
 
-const Port = process.env.PORT || 9000;
+const PORT = process.env.PORT || 9000;
 
 dbconfig();
 
@@ -43,7 +43,7 @@ app.get("/product", (req, res) => {
   res.send("Product route");
 });
 
-app.listen(Port, () => {
-  console.log(`Server is running : ${Port}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server is running : ${PORT}`);
 });
 
