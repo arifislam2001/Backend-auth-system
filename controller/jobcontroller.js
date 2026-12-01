@@ -39,7 +39,7 @@ const getJob = async (req, res) => {
   }
 };
 
-// আবেদন: ফর্মের ডেটা ডাটাবেজে জমা হবে (লগইন ছাড়াই)
+
 const applyJob = async (req, res) => {
   try {
     const { jobId, name, email, phone, cover } = req.body;
@@ -56,11 +56,11 @@ const applyJob = async (req, res) => {
         .json({ message: "Name, email, cover letter and resume are required" });
     }
 
-    // একই ইমেইল দিয়ে একই জবে ২ বার আবেদন আটকানো
+
     const cleanEmail = String(email).toLowerCase().trim();
     const already = await Application.findOne({ job: job._id, email: cleanEmail });
     if (already) {
-      fs.unlink(req.file.path, () => {}); // আপলোড হওয়া PDF মুছে ফেলা
+      fs.unlink(req.file.path, () => {}); 
       return res
         .status(409)
         .json({ message: "You have already applied for this job with this email" });
@@ -86,7 +86,7 @@ const applyJob = async (req, res) => {
   }
 };
 
-// জব পোস্ট (লগইন করা এমপ্লয়ার/অ্যাডমিন)
+
 const createJob = async (req, res) => {
   try {
     const { title, location, type, level, salary, description } = req.body;
